@@ -1,4 +1,4 @@
-package com.groupledger;
+package com.groupledger.servlet;
 
 import java.io.IOException;
 import jakarta.servlet.ServletException;
