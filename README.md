@@ -15,6 +15,9 @@ GroupLedger is a Jakarta EE web application for fair group project assessment. S
 **Working**
 - Project setup and deployment to WildFly
 - Database connection (`DBUtil`) and a test page
+- Created `PasswordUtil` the password hashing setup
+  which creates different hashes for the same plain text password
+- Created the UserDao which is a class responsible for talking to the database for a specific type of data(User Data) finding a user by email
 
 **Planned MVP(Version 1)**
 - Role-based login (student, lecturer, admin) with a security Filter
