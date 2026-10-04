@@ -67,3 +67,5 @@ The page displays "Users in database: 1".
 - **Offline build:** `mvn -o clean package`
 - **Look inside the WAR:** `jar tf target\groupledger.war`
 - **Who owns a port:** `netstat -ano | findstr :8080`
+
+One more thing to add to your debugging log: "Duplicate entry '0' for key PRIMARY. Cause: id was not AUTO_INCREMENT, so every insert got id 0. Fix: ALTER TABLE users MODIFY id INT NOT NULL AUTO_INCREMENT."
