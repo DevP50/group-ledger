@@ -1,0 +1,40 @@
+package com.groupledger.filter;
+
+import java.io.IOException;
+import jakarta.servlet.ServletException;
+import jakarta.servlet.ServletRequest;
+import jakarta.servlet.ServletResponse;
+import jakarta.servlet.FilterChain;
+import jakarta.servlet.annotation.WebFilter;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.HttpSession;
+import jakarta.servlet.Filter;
+
+@WebFilter("/*")//This means that we apply tis filter to all the servlets
+public class AuthFilter implements Filter {
+    public void doFilter(ServletRequest req, ServletResponse res, FilterChain chain) throws IOException, ServletException{
+        HttpServletRequest httpRequest = (HttpServletRequest) req;
+        String path = httpRequest.getRequestURI().substring(httpRequest.getContextPath().length());
+
+        if (path.startsWith("/login") || path.startsWith("/logout") || path.startsWith("/hello")){//This means that if the user is trying to access the login page or the logout page or the hello page then we don't need to check for authentication
+            chain.doFilter(httpRequest, res);//This means that we allow the request to go through without any authentication
+            //chain.doFilter passes the request and response to the next filter in the chain or to the target servlet if there are no more filters.
+            return;
+        }
+        HttpSession session = httpRequest.getSession(false);
+        String role = (session == null) ? null : (String) session.getAttribute("role");
+        if(role == null){
+            ((HttpServletResponse) res).sendRedirect(httpRequest.getContextPath() + "/login");
+            return;
+        }
+        boolean forbidden = (path.startsWith("/admin/") && !role.equals("admin")) || (path.startsWith("/lecturer/") && !role.equals("lecturer")) || (path.startsWith("/student/") && !role.equals("student"));
+
+        if (forbidden){
+            ((HttpServletResponse) res).sendError(HttpServletResponse.SC_FORBIDDEN, "You do not have permission to access this resource.");
+            return;
+        }
+        chain.doFilter(httpRequest, res);
+    }
+    
+}

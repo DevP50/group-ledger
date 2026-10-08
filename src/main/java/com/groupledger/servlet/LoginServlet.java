@@ -34,7 +34,7 @@ public class LoginServlet extends HttpServlet {
                 session.setAttribute("userId", user.getId());
                 session.setAttribute("userName", user.getName());
                 session.setAttribute("role", user.getRole());
-                res.sendRedirect(req.getContextPath() + "/dashboard");//Redirects the user to the dashboard page after successful login. The context path is prepended to ensure the correct URL is used.
+                res.sendRedirect(req.getContextPath() + "/"+ user.getRole() + "/home");//Redirects the user to the dashboard page after successful login. The context path is prepended to ensure the correct URL is used.
             }
             else{
                 req.setAttribute("error", "Invalid email or password");
