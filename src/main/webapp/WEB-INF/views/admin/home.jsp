@@ -4,4 +4,5 @@
     <p>Welcome, ${sessionScope.user.name}!</p>
     <p>Email, ${sessionScope.user.email}!</p>
     <a href="${pageContext.request.contextPath}/logout">Logout</a>
+    
 </body></html>

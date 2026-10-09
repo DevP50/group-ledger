@@ -42,15 +42,17 @@ public class GroupServlet extends HttpServlet{
                 return;
             }
             String name = req.getParameter("name");
-            int duration = toInt(req.getParameter("duration"));
-            int weight = toInt(req.getParameter("weight"));
-            if (name == null || name.isBlank() || duration < 1 || duration > 365
-                    || weight < 1 || weight > 5) {
+            String points = req.getParameter("points");
+            String description = req.getParameter("description");
+            String assignedTo = req.getParameter("assignedTo");
+            String status = req.getParameter("status");
+            if (name == null || name.isBlank() || points == null || points.isBlank() || description == null || description.isBlank() || assignedTo == null || assignedTo.isBlank() || status == null || status.isBlank()) {
                 show(req, resp, group,
-                     "Enter a name, a duration from 1 to 365 and a weight from 1 to 5");
+                     "Enter a name, points, description, assigned user and status");
                 return;
             }
-            taskDAO.create(group.getId(), name.trim(), duration, weight);
+                taskDAO.create(group.getId(), name.trim(), description, assignedTo,
+                    Integer.parseInt(points.trim()), status);
             resp.sendRedirect(req.getContextPath() + "/student/group?id=" + group.getId());
         } catch (SQLException e) {
             throw new ServletException("Could not save task", e);

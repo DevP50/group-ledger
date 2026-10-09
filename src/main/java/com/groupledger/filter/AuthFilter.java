@@ -11,9 +11,14 @@ import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
 import jakarta.servlet.Filter;
 
+
 @WebFilter("/*")//This means that we apply tis filter to all the servlets
 public class AuthFilter implements Filter {
     public void doFilter(ServletRequest req, ServletResponse res, FilterChain chain) throws IOException, ServletException{
+        HttpServletResponse httpResponse = (HttpServletResponse) res;
+        httpResponse.setHeader("Cache-Control", "no-store, no-cache, must-revalidate, max-age=0");
+        httpResponse.setHeader("Pragma", "no-cache");
+        httpResponse.setDateHeader("Expires", 0);
         HttpServletRequest httpRequest = (HttpServletRequest) req;
         String path = httpRequest.getRequestURI().substring(httpRequest.getContextPath().length());
 
@@ -25,13 +30,13 @@ public class AuthFilter implements Filter {
         HttpSession session = httpRequest.getSession(false);
         String role = (session == null) ? null : (String) session.getAttribute("role");
         if(role == null){
-            ((HttpServletResponse) res).sendRedirect(httpRequest.getContextPath() + "/login");
+            httpResponse.sendRedirect(httpRequest.getContextPath() + "/login");
             return;
         }
         boolean forbidden = (path.startsWith("/admin/") && !role.equals("admin")) || (path.startsWith("/lecturer/") && !role.equals("lecturer")) || (path.startsWith("/student/") && !role.equals("student"));
 
         if (forbidden){
-            ((HttpServletResponse) res).sendError(HttpServletResponse.SC_FORBIDDEN, "You do not have permission to access this resource.");
+            httpResponse.sendError(HttpServletResponse.SC_FORBIDDEN, "You do not have permission to access this resource.");
             return;
         }
         chain.doFilter(httpRequest, res);
