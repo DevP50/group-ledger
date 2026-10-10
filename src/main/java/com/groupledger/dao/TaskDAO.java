@@ -33,7 +33,7 @@ public class TaskDAO {
         return tasks;
     }
 
-      public void create(int groupId, String name, String description, String assigned_to, int points, String status) throws SQLException {
+      public void create(int groupId, String name, String description, String assigned_to, int points, String status) throws SQLException {//function to create a new task in the database. It takes the group ID, task name, description, assigned user, points, and status as parameters and inserts a new record into the tasks table.
         String sql = "INSERT INTO tasks (group_id,name,description,assigned_to,points,status) VALUES (?, ?, ?, ?,?,?)";
         try (Connection con = DBUtil.get();//Create the database connection using the DBUtil.get() method. This method is responsible for establishing a connection to the database.
              PreparedStatement ps = con.prepareStatement(sql)) {
@@ -46,5 +46,37 @@ public class TaskDAO {
             ps.executeUpdate();
         }
     }
-}
 
+    public Task findById (int id) throws SQLException {
+        String sql = "SELECT id, group_id, name, description, assigned_to, points, status FROM tasks WHERE id = ?";
+        try (Connection con = DBUtil.get();
+             PreparedStatement ps = con.prepareStatement(sql)) {
+            ps.setInt(1, id);
+            try (ResultSet rs = ps.executeQuery()) {
+                if (rs.next()) {
+                    return new Task(
+                        rs.getInt("id"),
+                        rs.getInt("group_id"),
+                        rs.getString("name"),
+                        rs.getString("description"),
+                        rs.getString("assigned_to"),
+                        rs.getInt("points"),
+                        rs.getString("status")
+                    );
+                }
+            }
+        }
+        return null;
+    }
+
+
+public void updateStatus(int id, String status) throws SQLException {
+    String sql = "UPDATE tasks SET status = ? WHERE id = ?";
+    try (Connection con = DBUtil.get();
+        PreparedStatement ps = con.prepareStatement(sql)) {
+        ps.setString(1, status);
+        ps.setInt(2, id);
+        ps.executeUpdate();
+    }
+}
+}

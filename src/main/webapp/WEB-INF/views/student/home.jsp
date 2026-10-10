@@ -1,4 +1,5 @@
 <%@ page contentType="text/html;charset=UTF-8" %>
+<%@ include file="/WEB-INF/views/header.jspf" %>
 <html><body>
     <h2>Student dashboard</h2>
     <p>Welcome, ${sessionScope.userName}!</p>

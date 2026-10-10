@@ -1,4 +1,5 @@
 <%@ page contentType="text/html;charset=UTF-8" %>
+<%@ include file="/WEB-INF/views/header.jspf" %>
 <html><body>
     <h2>GroupLedger Login</h2>
     <p style="color:red">${error}</p>
