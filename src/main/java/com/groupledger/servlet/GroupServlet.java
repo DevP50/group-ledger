@@ -1,6 +1,7 @@
 package com.groupledger.servlet;
 
 import com.groupledger.dao.GroupDAO;
+import com.groupledger.dao.SubmissionDAO;
 import com.groupledger.dao.TaskDAO;
 import com.groupledger.model.GroupInfo;
 import java.io.IOException;
@@ -67,6 +68,10 @@ public class GroupServlet extends HttpServlet{
 
     private void show(HttpServletRequest req, HttpServletResponse resp, GroupInfo group, String error)
             throws ServletException, IOException, SQLException {
+            if("leader".equals(group.getMemberRole())){
+               int userId = (Integer) req.getSession(false).getAttribute("userId");//We pass the userId to the findPendingByGroup method to retrieve any pending submissions for the group that are assigned to the logged-in leader. This allows the leader to view and manage pending submissions for their group.
+               req.setAttribute("pending", new SubmissionDAO().findPendingByGroup(group.getId(), userId));
+            }
         req.setAttribute("group", group);
         req.setAttribute("tasks", taskDAO.getTasksByGroupId(group.getId()));
         req.setAttribute("error", error);

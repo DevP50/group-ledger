@@ -1,14 +1,23 @@
 <%@ page contentType="text/html;charset=UTF-8" %>
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
+<%@ include file="/WEB-INF/views/header.jspf" %>
 <!DOCTYPE html>
 <html>
 <head><title>Group</title></head>
 <body>
-<%@ include file="/WEB-INF/views/header.jspf" %>
  <div class="container">
+ <c:if test="${group.memberRole == 'leader' && not empty pending}">
   <div class="card">
-  <h2><c:out value="${group.name}"/> (you are the ${group.memberRole})</h2>
-
+    <h3>Pending reviews (${pending.size()})</h3>
+    <c:forEach var="s" items="${pending}">
+      <p>
+        <b><c:out value="${s.studentName}"/></b>: <c:out value="${s.taskName}"/><br>
+        <small>Submitted ${s.submittedAt}</small><br>
+        <a class="btn" href="${pageContext.request.contextPath}/student/review?id=${s.id}">Review submission</a>
+      </p>
+    </c:forEach>
+  </div>
+ </c:if>
   <h3>Tasks</h3>
   <table>
     <tr><th>Task</th><th>Points</th><th>Status</th></tr>
@@ -36,7 +45,6 @@
     </form>
    </div>
   </c:if>
-
   <a href="${pageContext.request.contextPath}/student/groups">Back</a>
  </div>
 </body></html>
