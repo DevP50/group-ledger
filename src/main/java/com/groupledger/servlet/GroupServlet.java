@@ -68,8 +68,9 @@ public class GroupServlet extends HttpServlet{
 
     private void show(HttpServletRequest req, HttpServletResponse resp, GroupInfo group, String error)
             throws ServletException, IOException, SQLException {
+            int userId = (Integer) req.getSession(false).getAttribute("userId");
+            req.setAttribute("currentUserId", String.valueOf(userId));
             if("leader".equals(group.getMemberRole())){
-               int userId = (Integer) req.getSession(false).getAttribute("userId");//We pass the userId to the findPendingByGroup method to retrieve any pending submissions for the group that are assigned to the logged-in leader. This allows the leader to view and manage pending submissions for their group.
                req.setAttribute("pending", new SubmissionDAO().findPendingByGroup(group.getId(), userId));
             }
         req.setAttribute("group", group);
@@ -86,4 +87,3 @@ public class GroupServlet extends HttpServlet{
         }
     }
 }
-

@@ -1,9 +1,15 @@
 <%@ page contentType="text/html;charset=UTF-8" %>
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
-<%@ include file="/WEB-INF/views/header.jspf" %>
 <!DOCTYPE html>
-<html><head><title>Task</title></head><body>
-<%@ include file="/WEB-INF/views/header.jspf" %>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Task | GroupLedger</title>
+  <link rel="stylesheet" href="${pageContext.request.contextPath}/css/style.css">
+</head>
+<body>
+<div class="topbar"><b>GroupLedger</b></div>
 <div class="container">
   <div class="card">
     <h2><c:out value="${task.name}"/></h2>
@@ -27,4 +33,5 @@
     <c:if test="${task.status == 'COMPLETED'}"><p>Approved. ${task.points} points counted.</p></c:if>
   </div>
   <a href="${pageContext.request.contextPath}/student/groups">Back</a>
+  <a href="${pageContext.request.contextPath}/logout">Logout</a>
 </div></body></html>

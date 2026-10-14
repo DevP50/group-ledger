@@ -3,10 +3,13 @@
 <!DOCTYPE html>
 <html>
     <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
         <title>Review</title>
+        <link rel="stylesheet" href="${pageContext.request.contextPath}/css/style.css">
     </head>
 <body>
- <%@ include file="/WEB-INF/views/header.jspf" %>
+ <div class="topbar"><b>GroupLedger</b></div>
  <div class="container">
   <div class="card">
    <h2>Review submission</h2>

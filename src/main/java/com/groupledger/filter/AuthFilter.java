@@ -22,9 +22,10 @@ public class AuthFilter implements Filter {
         HttpServletRequest httpRequest = (HttpServletRequest) req;
         String path = httpRequest.getRequestURI().substring(httpRequest.getContextPath().length());
 
-        if (path.startsWith("/login") || path.startsWith("/logout") || path.startsWith("/hello") || path.startsWith("/css/") || path.startsWith("/js/")){//This means that if the user is trying to access the login page or the logout page or the hello page then we don't need to check for authentication
-            chain.doFilter(httpRequest, res);//This means that we allow the request to go through without any authentication
-            //chain.doFilter passes the request and response to the next filter in the chain or to the target servlet if there are no more filters.
+        if (path.isEmpty() || path.equals("/") || path.equals("/login")
+                || path.equals("/logout") || path.equals("/hello")
+                || path.startsWith("/css/") || path.startsWith("/js/")) {
+            chain.doFilter(httpRequest, res);
             return;
         }
         HttpSession session = httpRequest.getSession(false);
