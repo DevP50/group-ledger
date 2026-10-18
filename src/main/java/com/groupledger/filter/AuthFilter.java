@@ -24,7 +24,7 @@ public class AuthFilter implements Filter {
 
         if (path.isEmpty() || path.equals("/") || path.equals("/login")
                 || path.equals("/logout") || path.equals("/hello")
-                || path.startsWith("/css/") || path.startsWith("/js/")) {
+                || path.startsWith("/css/") || path.startsWith("/js/") || path.startsWith("/register")) {
             chain.doFilter(httpRequest, res);
             return;
         }

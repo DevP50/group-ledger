@@ -45,7 +45,7 @@
             <a class="btn" href="${pageContext.request.contextPath}/${sessionScope.role}/home">Go to my dashboard <span aria-hidden="true">→</span></a>
           </c:when>
           <c:otherwise>
-            <a class="btn" href="${pageContext.request.contextPath}/login">Get started <span aria-hidden="true">→</span></a>
+            <a class="btn" href="${pageContext.request.contextPath}/register">Get started <span aria-hidden="true">→</span></a>
           </c:otherwise>
         </c:choose>
         <a class="text-link" href="#how-it-works">See how it works <span aria-hidden="true">↓</span></a>
@@ -125,7 +125,7 @@
           <a class="text-link" href="${pageContext.request.contextPath}/${sessionScope.role}/home">Open your dashboard <span aria-hidden="true">→</span></a>
         </c:when>
         <c:otherwise>
-          <a class="text-link" href="${pageContext.request.contextPath}/login">Sign in to GroupLedger <span aria-hidden="true">→</span></a>
+          <a class="text-link" href="${pageContext.request.contextPath}/register">Sign up for GroupLedger <span aria-hidden="true">→</span></a>
         </c:otherwise>
       </c:choose>
     </div>

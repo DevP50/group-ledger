@@ -35,6 +35,8 @@
         </label>
         <button type="submit">Log in</button>
       </form>
+      <p>New student? <a href="${pageContext.request.contextPath}/register">Register</a></p>
+      <c:if test="${param.registered == '1'}"><p>Account created. You can log in.</p></c:if>
     </section>
   </main>
 </body>
