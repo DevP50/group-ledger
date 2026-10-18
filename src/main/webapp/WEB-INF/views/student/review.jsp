@@ -1,7 +1,7 @@
 <%@ page contentType="text/html;charset=UTF-8" %>
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
 <!DOCTYPE html>
-<html>
+<html lang="en">
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -9,25 +9,34 @@
         <link rel="stylesheet" href="${pageContext.request.contextPath}/css/style.css">
     </head>
 <body>
- <div class="topbar"><b>GroupLedger</b></div>
- <div class="container">
-  <div class="card">
-   <h2>Review submission</h2>
+ <header class="app-header">
+   <a class="home-brand" href="${pageContext.request.contextPath}/">
+     <span class="brand-mark" aria-hidden="true">G</span>
+     <span>GroupLedger</span>
+   </a>
+   <div class="app-header-actions">
+     <a class="btn btn-secondary" href="${pageContext.request.contextPath}/student/groups">Back to groups</a>
+   </div>
+ </header>
+ <main class="app-main">
+  <p class="eyebrow">TASK REVIEW</p>
+  <h1 class="app-page-heading">Review submission</h1>
+  <section class="app-section">
   <p><b>Task:</b> <c:out value="${sub.taskName}"/></p>
   <p><b>Student:</b> <c:out value="${sub.studentName}"/></p>
   <p><b>Submitted:</b> ${sub.submittedAt}</p>
   <p><b>Report:</b><br><c:out value="${sub.description}"/></p>
   <p><b>Evidence:</b> <c:out value="${sub.evidenceLink}"/></p>
- </div>
- <div class="card">
-  <c:if test="${param.error == '1'}"><p style="color:#a8261b">Add feedback before requesting changes.</p></c:if>
-  <form method="post">
-   <label>Feedback (required to request changes)<br><textarea name="feedback" rows="3" style="width:100%"></textarea></label>
-   <p><button class="btn" name="action" value="approve" type="submit">Approve</button>
-      <button class="btn" name="action" value="reject" type="submit">Request changes</button></p>
+ </section>
+ <section class="app-section">
+  <c:if test="${param.error == '1'}"><p class="app-alert">Add feedback before requesting changes.</p></c:if>
+  <form class="app-form" method="post">
+   <label>Feedback (required to request changes)<br><textarea name="feedback" rows="3"></textarea></label>
+   <div class="app-form-actions"><button class="btn" name="action" value="approve" type="submit">Approve</button>
+      <button class="btn" name="action" value="reject" type="submit">Request changes</button>
+   </div>
   </form>
- </div>
-  <a href="${pageContext.request.contextPath}/student/groups">Back</a>
- </div>
+ </section>
+ </main>
 </body>
 </html>

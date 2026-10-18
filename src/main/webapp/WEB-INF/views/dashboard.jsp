@@ -8,14 +8,23 @@
   <link rel="stylesheet" href="${pageContext.request.contextPath}/css/style.css">
 </head>
 <body>
-  <div class="topbar"><b>GroupLedger</b></div>
-  <div class="container">
-  <div class="card">
-  <h2>Welcome, ${sessionScope.userName}</h2>
-  <p>Your role: ${sessionScope.role}</p>
-  <p>Email, ${sessionScope.user.email}!</p>
-  <a class="btn" href="${pageContext.request.contextPath}/logout">Log out</a>
-  </div>
-  </div>
+  <header class="app-header">
+    <a class="home-brand" href="${pageContext.request.contextPath}/">
+      <span class="brand-mark" aria-hidden="true">G</span>
+      <span>GroupLedger</span>
+    </a>
+    <div class="app-header-actions">
+      <a class="btn btn-secondary" href="${pageContext.request.contextPath}/logout">Log out</a>
+    </div>
+  </header>
+  <main class="app-main">
+    <p class="eyebrow">YOUR WORKSPACE</p>
+    <h1 class="app-page-heading">Welcome, ${sessionScope.userName}</h1>
+    <p class="app-page-intro">Here’s your account overview.</p>
+    <section class="app-section">
+      <p><strong>Role</strong><br>${sessionScope.role}</p>
+      <p><strong>Email</strong><br>${sessionScope.user.email}</p>
+    </section>
+  </main>
 </body>
 </html>

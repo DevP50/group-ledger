@@ -8,10 +8,18 @@
   <link rel="stylesheet" href="${pageContext.request.contextPath}/css/style.css">
 </head>
 <body>
-  <div class="container">
-    <div class="card">
-      <p>Users in database: ${count}</p>
-    </div>
-  </div>
+  <header class="app-header">
+    <a class="home-brand" href="${pageContext.request.contextPath}/">
+      <span class="brand-mark" aria-hidden="true">G</span>
+      <span>GroupLedger</span>
+    </a>
+  </header>
+  <main class="app-main">
+    <p class="eyebrow">SYSTEM CHECK</p>
+    <h1 class="app-page-heading">Database connection</h1>
+    <section class="app-section">
+      <p>Users in database: <strong>${count}</strong></p>
+    </section>
+  </main>
 </body>
 </html>

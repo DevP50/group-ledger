@@ -7,33 +7,32 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>GroupLedger | Lecturer</title>
     <link rel="stylesheet" href="${pageContext.request.contextPath}/css/style.css">
-    <style>
-        body { margin: 0; font-family: Arial, sans-serif; background: #f5f7fb; color: #172033; }
-        header { display: flex; justify-content: space-between; align-items: center; background: white; padding: 20px 6%; }
-        main { max-width: 950px; margin: 45px auto; padding: 0 22px; }
-        .panel { background: white; border: 1px solid #e4e8f0; border-radius: 12px; padding: 25px; margin-top: 22px; }
-        .button { display: inline-block; background: #2449d8; color: white; padding: 12px 16px; border-radius: 8px; text-decoration: none; }
-        .muted { color: #667085; line-height: 1.6; }
-    </style>
 </head>
 <body>
-<header>
-    <strong>GroupLedger / Lecturer</strong>
-    <a href="${pageContext.request.contextPath}/logout">Log out</a>
+<header class="app-header">
+    <a class="home-brand" href="${pageContext.request.contextPath}/">
+        <span class="brand-mark" aria-hidden="true">G</span>
+        <span>GroupLedger</span>
+    </a>
+    <p class="app-header-title">Lecturer workspace</p>
+    <div class="app-header-actions">
+        <a class="btn btn-secondary" href="${pageContext.request.contextPath}/logout">Log out</a>
+    </div>
 </header>
-<main>
-    <h1>Welcome to your lecturer dashboard</h1>
-    <p class="muted">
+<main class="app-main">
+    <p class="eyebrow">LECTURER WORKSPACE</p>
+    <h1 class="app-page-heading">Your groups and assignments</h1>
+    <p class="app-page-intro">
         Review your assignments, inspect group members and monitor
         submitted work.
     </p>
 
-    <section class="panel">
+    <section class="app-section">
         <h2>Your groups</h2>
-        <p class="muted">
+        <p class="app-page-intro">
             View the groups connected to assignments you own.
         </p>
-        <a class="button"
+        <a class="btn"
            href="${pageContext.request.contextPath}/lecturer/group">
             View my groups
         </a>

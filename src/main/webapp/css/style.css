@@ -19,6 +19,67 @@ input,select,textarea{font:inherit;padding:9px;border:1px solid #e0ddd3;border-r
 .PENDING{background:#eceae2;color:#505a67}
 .assigned-to-you{display:inline-flex;align-items:center;gap:4px;margin-left:8px;padding:3px 8px;border-radius:999px;background:#e8efff;color:#1d4ed8;font-size:11px;font-weight:700;white-space:nowrap}
 
+.app-header{position:sticky;top:0;z-index:10;box-sizing:border-box;min-height:70px;padding:14px max(24px,calc((100% - 1120px)/2));display:flex;align-items:center;justify-content:space-between;gap:20px;background:rgba(255,255,255,.94);border-bottom:1px solid #e8e8e4;backdrop-filter:blur(12px)}
+.app-header .home-brand{flex-shrink:0}
+.app-header-title{margin:0;color:#172033;font-family:system-ui,"Segoe UI",Arial,sans-serif;font-size:14px;font-weight:700;letter-spacing:-.01em}
+.app-header-actions{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:10px}
+.app-header-actions .btn,.app-header-actions .button{padding:9px 14px;font-size:13px}
+.app-header-actions .btn-secondary{background:#f1f5f9;color:#334155}
+.app-header-actions .btn-secondary:hover{background:#e2e8f0;color:#172033}
+.app-main{box-sizing:border-box;width:min(100% - 40px,1120px);margin:38px auto 64px}
+.app-page-heading{margin:0;color:#172033;font-family:system-ui,"Segoe UI",Arial,sans-serif;font-size:clamp(28px,4vw,38px);font-weight:750;letter-spacing:-.055em}
+.app-page-intro{max-width:720px;margin:10px 0 26px;color:#687386;font-size:15px;line-height:1.7}
+.app-section{margin-top:24px;padding:24px;background:#fff;border:1px solid #e7e8e4;border-radius:16px;box-shadow:0 8px 24px rgba(30,54,100,.035)}
+.app-section>h2,.app-section>h3{margin-top:0;color:#1f2b42;font-family:system-ui,"Segoe UI",Arial,sans-serif;letter-spacing:-.03em}
+.app-section>h1{color:#172033;font-family:system-ui,"Segoe UI",Arial,sans-serif;letter-spacing:-.05em}
+.app-section p{line-height:1.65}
+.muted{color:#687386}
+.app-list{display:grid;gap:12px;margin:0;padding-left:20px}
+.app-list li{padding:12px 14px;border:1px solid #e8e8e4;border-radius:10px;background:#fbfcfe}
+.group-card h2{margin-top:0;color:#1f2b42;font-family:system-ui,"Segoe UI",Arial,sans-serif}
+.app-header a:not(.btn):not(.button){color:#526078;text-decoration:none;font-size:13px;font-weight:650}
+.app-header a:not(.btn):not(.button):hover{color:#1d4ed8}
+.app-header .home-brand{color:#172033;font-size:18px}
+.app-card-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px;margin-top:22px}
+.app-stat-card{padding:22px;background:#fff;border:1px solid #e7e8e4;border-radius:15px;box-shadow:0 8px 24px rgba(30,54,100,.035)}
+.app-stat-label{margin:0;color:#687386;font-size:13px;line-height:1.5}
+.app-stat-number{margin:12px 0 0;color:#172033;font-size:32px;font-weight:750;letter-spacing:-.05em}
+.app-empty-state{padding:26px;border:1px dashed #cbd5e1;border-radius:14px;background:rgba(255,255,255,.6);color:#687386}
+.app-form label{display:block;margin:0 0 16px;color:#354156;font-size:13px;font-weight:650}
+.app-form input:not([type=checkbox]),.app-form select,.app-form textarea{display:block;width:100%;margin-top:7px;background:#fff}
+.app-form input[type=checkbox]{accent-color:#1d4ed8}
+.app-form input[type=checkbox]{width:auto;margin-right:6px;padding:0}
+.app-form .form-help{color:#687386;font-size:12px;font-weight:400}
+.app-form-actions{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-top:20px}
+.app-alert{padding:12px 14px;border:1px solid #fecaca;border-radius:10px;background:#fef2f2;color:#b42318}
+.app-table-wrap{overflow-x:auto;border:1px solid #e8e8e4;border-radius:12px}
+.app-table-wrap table{margin:0;background:#fff}
+.app-table-wrap th{background:#f8fafc}
+.app-table-wrap th,.app-table-wrap td{padding:12px}
+.app-table-wrap td p{margin:6px 0;color:#687386;line-height:1.6}
+.app-breadcrumb{margin:0 0 16px;color:#687386;font-size:13px}
+.auth-page{box-sizing:border-box;min-height:calc(100vh - 70px);display:grid;place-items:center;padding:40px 20px}
+.auth-card{box-sizing:border-box;width:min(100%,440px);padding:34px;background:#fff;border:1px solid #e7e8e4;border-radius:18px;box-shadow:0 20px 60px rgba(30,54,100,.09)}
+.auth-card h1{margin:0;color:#172033;font-family:system-ui,"Segoe UI",Arial,sans-serif;font-size:30px;letter-spacing:-.05em}
+.auth-card>p{color:#687386;line-height:1.65}
+.auth-form label{display:block;margin-top:18px;color:#354156;font-size:13px;font-weight:650}
+.auth-form input{display:block;width:100%;margin-top:7px}
+.auth-form button{width:100%;margin-top:24px}
+.auth-error{padding:11px 13px;border:1px solid #fecaca;border-radius:10px;background:#fef2f2;color:#b42318}
+.status{display:inline-flex;padding:5px 10px;border-radius:999px;background:#e8efff;color:#1d4ed8;font-size:12px;font-weight:700}
+
+@media(max-width:600px){
+  .app-header{min-height:62px;padding:12px 18px}
+  .app-header .home-brand{font-size:16px}
+  .app-header .brand-mark{width:30px;height:30px}
+  .app-header-title{display:none}
+  .app-header-actions{gap:7px}
+  .app-header-actions .btn,.app-header-actions .button{padding:8px 10px;font-size:12px}
+  .app-main{width:calc(100% - 28px);margin:26px auto 42px}
+  .app-section{padding:18px}
+  .auth-card{padding:26px 22px}
+}
+
 .home-nav,.home-hero,.home-benefits,.home-process,.home-footer{box-sizing:border-box}
 .home-nav{max-width:1180px;margin:0 auto;padding:22px 28px;display:flex;align-items:center;justify-content:space-between;gap:24px}
 .home-brand{display:inline-flex;align-items:center;gap:10px;color:#172033;text-decoration:none;font-size:19px;font-weight:750;letter-spacing:-.04em}

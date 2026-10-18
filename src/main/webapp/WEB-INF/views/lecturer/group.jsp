@@ -34,76 +34,31 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Group Details | GroupLedger</title>
     <link rel="stylesheet" href="${pageContext.request.contextPath}/css/style.css">
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            background: #f4f6fa;
-            color: #1f2937;
-            margin: 0;
-        }
-        header {
-            background: #172554;
-            color: white;
-            padding: 22px 7%;
-        }
-        main {
-            max-width: 1100px;
-            margin: 30px auto;
-            padding: 0 20px;
-        }
-        .panel {
-            background: white;
-            padding: 22px;
-            margin: 20px 0;
-            border: 1px solid #e5e7eb;
-            border-radius: 12px;
-            overflow-wrap: anywhere;
-        }
-        .muted { color: #64748b; }
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            margin-top: 14px;
-        }
-        th, td {
-            text-align: left;
-            padding: 12px;
-            border-bottom: 1px solid #e5e7eb;
-            vertical-align: top;
-        }
-        th { background: #f8fafc; }
-        .table-wrap { overflow-x: auto; }
-        .status {
-            display: inline-block;
-            background: #e0e7ff;
-            padding: 5px 9px;
-            border-radius: 20px;
-        }
-        a { color: #1d4ed8; }
-    </style>
 </head>
 <body>
 
-<header>
-    <h1>GroupLedger</h1>
-    <p>Lecturer portal · Group details</p>
+<header class="app-header">
+    <a class="home-brand" href="<%= request.getContextPath() %>/">
+        <span class="brand-mark" aria-hidden="true">G</span>
+        <span>GroupLedger</span>
+    </a>
+    <p class="app-header-title">Lecturer workspace</p>
+    <div class="app-header-actions">
+        <a class="btn btn-secondary" href="<%= request.getContextPath() %>/lecturer/group">Back to groups</a>
+        <a class="btn btn-secondary" href="${pageContext.request.contextPath}/logout">Log out</a>
+    </div>
 </header>
 
-<main>
+<main class="app-main">
     <% if (group == null) { %>
-        <section class="panel">
+        <section class="app-section">
             <h2>Group information unavailable</h2>
             <p>Return to the groups list and select a group.</p>
         </section>
     <% } else { %>
 
-        <p>
-            <a href="<%= request.getContextPath() %>/lecturer/group">
-                &larr; Back to My Groups
-            </a>
-        </p>
-
-        <section class="panel">
+        <p class="eyebrow">GROUP DETAILS</p>
+        <section class="app-section">
             <h1><%= esc(group.get("name")) %></h1>
             <p>
                 <strong>Assignment:</strong>
@@ -127,12 +82,12 @@
             </p>
         </section>
 
-        <section class="panel">
+        <section class="app-section">
             <h2>Group Members</h2>
             <% if (members == null || members.isEmpty()) { %>
                 <p class="muted">No members found.</p>
             <% } else { %>
-                <div class="table-wrap">
+                <div class="app-table-wrap">
                     <table>
                         <thead>
                             <tr>
@@ -155,12 +110,12 @@
             <% } %>
         </section>
 
-        <section class="panel">
+        <section class="app-section">
             <h2>Tasks</h2>
             <% if (tasks == null || tasks.isEmpty()) { %>
                 <p class="muted">No tasks have been created for this group.</p>
             <% } else { %>
-                <div class="table-wrap">
+                <div class="app-table-wrap">
                     <table>
                         <thead>
                             <tr>
@@ -188,12 +143,12 @@
             <% } %>
         </section>
 
-        <section class="panel">
+        <section class="app-section">
             <h2>Task Submissions</h2>
             <% if (taskSubmissions == null || taskSubmissions.isEmpty()) { %>
                 <p class="muted">No task submissions found.</p>
             <% } else { %>
-                <div class="table-wrap">
+                <div class="app-table-wrap">
                     <table>
                         <thead>
                             <tr>
@@ -222,12 +177,12 @@
             <% } %>
         </section>
 
-        <section class="panel">
+        <section class="app-section">
             <h2>Final Assignment Submissions</h2>
             <% if (assignmentSubmissions == null || assignmentSubmissions.isEmpty()) { %>
                 <p class="muted">No final assignment submissions found.</p>
             <% } else { %>
-                <div class="table-wrap">
+                <div class="app-table-wrap">
                     <table>
                         <thead>
                             <tr>
@@ -258,6 +213,5 @@
 
     <% } %>
 </main>
-<a href="${pageContext.request.contextPath}/logout">Logout</a>
 </body>
 </html>

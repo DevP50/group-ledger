@@ -8,11 +8,15 @@
   <link rel="stylesheet" href="${pageContext.request.contextPath}/css/style.css">
 </head>
 <body>
-  <div class="topbar">
-    <b>GroupLedger</b>
-    <span>${sessionScope.userName} (${sessionScope.role})
-      <a href="${pageContext.request.contextPath}/logout">Log out</a>
-    </span>
-  </div>
+  <header class="app-header">
+    <a class="home-brand" href="${pageContext.request.contextPath}/">
+      <span class="brand-mark" aria-hidden="true">G</span>
+      <span>GroupLedger</span>
+    </a>
+    <p class="app-header-title">${sessionScope.userName} · ${sessionScope.role}</p>
+    <div class="app-header-actions">
+      <a class="btn btn-secondary" href="${pageContext.request.contextPath}/logout">Log out</a>
+    </div>
+  </header>
 </body>
 </html>

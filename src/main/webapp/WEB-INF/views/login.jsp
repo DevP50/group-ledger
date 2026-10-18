@@ -1,19 +1,41 @@
 <%@ page contentType="text/html;charset=UTF-8" %>
+<%@ taglib prefix="c" uri="jakarta.tags.core" %>
 <!DOCTYPE html>
-<html>
+<html lang="en">
  <head>
+  <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>GroupLedger</title>
+  <title>Log in | GroupLedger</title>
   <link rel="stylesheet" href="${pageContext.request.contextPath}/css/style.css">
  </head>
-  <body>
-      <div class="topbar"><b>GroupLedger</b></div>
-      <h2>GroupLedger Login</h2>
-    <p style="color:red">${error}</p>
-    <form method="post" action="${pageContext.request.contextPath}/login">
-      <b>Email</b> <input type="email" name="email"><br>
-      <b>Password</b> <input type="password" name="password"><br>
-      <button type="submit">Log in</button>
-    </form>
-  </body>
+<body>
+  <header class="app-header">
+    <a class="home-brand" href="${pageContext.request.contextPath}/">
+      <span class="brand-mark" aria-hidden="true">G</span>
+      <span>GroupLedger</span>
+    </a>
+    <div class="app-header-actions">
+      <a class="btn btn-secondary" href="${pageContext.request.contextPath}/">Home</a>
+    </div>
+  </header>
+  <main class="auth-page">
+    <section class="auth-card">
+      <p class="eyebrow">WELCOME BACK</p>
+      <h1>Log in to GroupLedger</h1>
+      <p>Continue to your workspace and keep your project moving.</p>
+      <c:if test="${not empty error}">
+        <p class="auth-error">${error}</p>
+      </c:if>
+      <form class="auth-form" method="post" action="${pageContext.request.contextPath}/login">
+        <label>Email
+          <input type="email" name="email" autocomplete="username" required>
+        </label>
+        <label>Password
+          <input type="password" name="password" autocomplete="current-password" required>
+        </label>
+        <button type="submit">Log in</button>
+      </form>
+    </section>
+  </main>
+</body>
 </html>

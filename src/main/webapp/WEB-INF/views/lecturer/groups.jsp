@@ -26,69 +26,36 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>My Groups | GroupLedger</title>
     <link rel="stylesheet" href="${pageContext.request.contextPath}/css/style.css">
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            background: #f4f6fa;
-            color: #1f2937;
-            margin: 0;
-        }
-        header {
-            background: #172554;
-            color: white;
-            padding: 22px 7%;
-        }
-        main {
-            max-width: 1050px;
-            margin: 35px auto;
-            padding: 0 20px;
-        }
-        .group-card {
-            background: white;
-            padding: 22px;
-            margin-bottom: 16px;
-            border-radius: 12px;
-            border: 1px solid #e5e7eb;
-        }
-        .group-card h2 { margin-top: 0; }
-        .muted { color: #64748b; }
-        .button {
-            display: inline-block;
-            padding: 10px 15px;
-            background: #1d4ed8;
-            color: white;
-            text-decoration: none;
-            border-radius: 7px;
-        }
-        .empty {
-            background: white;
-            padding: 24px;
-            border-radius: 12px;
-        }
-    </style>
 </head>
 <body>
 
-<header>
-    <h1>GroupLedger</h1>
-    <p>Lecturer portal · My Groups</p>
+<header class="app-header">
+    <a class="home-brand" href="<%= request.getContextPath() %>/">
+        <span class="brand-mark" aria-hidden="true">G</span>
+        <span>GroupLedger</span>
+    </a>
+    <p class="app-header-title">Lecturer workspace</p>
+    <div class="app-header-actions">
+        <a class="btn btn-secondary" href="<%= request.getContextPath() %>/lecturer/home">Back to dashboard</a>
+    </div>
 </header>
 
-<main>
-    <h1>My Project Groups</h1>
-    <p class="muted">
+<main class="app-main">
+    <p class="eyebrow">LECTURER WORKSPACE</p>
+    <h1 class="app-page-heading">My project groups</h1>
+    <p class="app-page-intro">
         View group membership, assigned tasks and submitted work.
     </p>
 
     <% if (groups == null || groups.isEmpty()) { %>
-        <div class="empty">
+        <div class="app-empty-state">
             <h2>No groups found</h2>
             <p>No groups are currently linked to your lecturer account.</p>
         </div>
     <% } else {
         for (Map<String, Object> group : groups) {
     %>
-        <section class="group-card">
+        <section class="app-section group-card">
             <h2><%= esc(group.get("name")) %></h2>
 
             <p>
@@ -109,7 +76,7 @@
                 <%= esc(group.get("task_count")) %>
             </p>
 
-            <a class="button"
+            <a class="btn"
                href="<%= request.getContextPath() %>/lecturer/group?id=<%= esc(group.get("id")) %>">
                 View Group Details
             </a>
@@ -118,11 +85,6 @@
         }
     } %>
 
-    <p>
-        <a href="<%= request.getContextPath() %>/home">
-            Back to Dashboard
-        </a>
-    </p>
 </main>
 
 </body>
