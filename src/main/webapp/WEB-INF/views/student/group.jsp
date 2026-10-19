@@ -63,6 +63,21 @@
   </c:if>
   <c:if test="${group.memberRole == 'leader'}">
   <section class="app-section">
+    <c:if test="${group.memberRole == 'leader'}">
+  <div class="card">
+    <h3>Assign a task</h3>
+   <c:if test="${not empty param.error}"><p style="color:#a8261b"><c:out value="${param.error}"/></p></c:if>
+    <form method="post" action="${pageContext.request.contextPath}/student/assign-task">
+      <input type="hidden" name="groupId" value="${group.id}">
+      <p><label>Task name<br><input name="name" required style="width:100%"></label></p>
+      <p><label>Assign to<br><select name="memberId" style="width:100%">
+        <c:forEach var="m" items="${assignable}"><option value="${m[0]}"><c:out value="${m[1]}"/></option></c:forEach>
+      </select></label></p>
+      <p><label>Points (1 to 100)<br><input name="points" type="number" min="1" max="100" value="10"></label></p>
+      <button class="btn" type="submit">Assign task</button>
+    </form>
+  </div>
+  </c:if>
     <h3>Submit final assignment</h3>
     <c:if test="${not empty param.error}"><p class="app-alert"><c:out value="${param.error}"/></p></c:if>
     <form class="app-form" method="post" action="${pageContext.request.contextPath}/student/final">

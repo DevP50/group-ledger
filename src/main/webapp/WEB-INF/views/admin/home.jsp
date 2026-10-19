@@ -72,5 +72,6 @@
         </a>
     </section>
 </main>
+<a class="btn" href="${pageContext.request.contextPath}/admin/users">Manage users and institutions</a>
 </body>
 </html>

@@ -1,6 +1,9 @@
 package com.groupledger.filter;
 
 import java.io.IOException;
+
+import com.groupledger.dao.AdminDAO;
+
 import jakarta.servlet.ServletException;
 import jakarta.servlet.ServletRequest;
 import jakarta.servlet.ServletResponse;
@@ -24,8 +27,8 @@ public class AuthFilter implements Filter {
 
         if (path.isEmpty() || path.equals("/") || path.equals("/login")
                 || path.equals("/logout") || path.equals("/hello")
-                || path.startsWith("/css/") || path.startsWith("/js/") || path.startsWith("/register")) {
-            chain.doFilter(httpRequest, res);
+                || path.startsWith("/css/") || path.startsWith("/js/") || path.startsWith("/register") || path.startsWith("/setup")) {
+            chain.doFilter(httpRequest, res);//If any of those paths are put on the browser they are allowed access
             return;
         }
         HttpSession session = httpRequest.getSession(false);
@@ -33,6 +36,17 @@ public class AuthFilter implements Filter {
         if(role == null){
             httpResponse.sendRedirect(httpRequest.getContextPath() + "/login");
             return;
+        }
+        Object uid = session.getAttribute("userId");
+        try {
+          if (uid != null && !new AdminDAO().isActive((Integer) uid)) {//If the user id is not null
+            //i.e they have already logged in before and has an account and 
+          session.invalidate();
+          httpResponse.sendRedirect(httpRequest.getContextPath() + "/login");
+          return;
+         }
+        } catch (java.sql.SQLException e) {
+             throw new ServletException(e);
         }
         boolean forbidden = (path.startsWith("/admin/") && !role.equals("admin")) || (path.startsWith("/lecturer/") && !role.equals("lecturer")) || (path.startsWith("/student/") && !role.equals("student"));
 

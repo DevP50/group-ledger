@@ -1,45 +1,38 @@
 <%@ page contentType="text/html;charset=UTF-8" %>
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Create group | GroupLedger</title>
-  <link rel="stylesheet" href="${pageContext.request.contextPath}/css/style.css">
-</head>
-<body>
-<header class="app-header">
-  <a class="home-brand" href="${pageContext.request.contextPath}/">
-    <span class="brand-mark" aria-hidden="true">G</span>
-    <span>GroupLedger</span>
-  </a>
-  <div class="app-header-actions">
-    <a class="btn btn-secondary" href="${pageContext.request.contextPath}/lecturer/home">Back to dashboard</a>
-  </div>
-</header>
-<main class="app-main">
-  <p class="eyebrow">LECTURER WORKSPACE</p>
-  <h1 class="app-page-heading">Create a group</h1>
-  <p class="app-page-intro">Choose a name, add available students, and select the group leader.</p>
-  <section class="app-section">
-    <c:if test="${not empty param.error}"><p class="app-alert"><c:out value="${param.error}"/></p></c:if>
-    <form class="app-form" method="post">
-      <label>Group name
-        <input name="name" placeholder="Group 3" required>
-      </label>
-      <p><strong>Students</strong> <span class="form-help">(not yet in a group)</span></p>
-      <c:forEach var="s" items="${students}">
-        <label><input type="checkbox" name="member" value="${s[0]}"> <c:out value="${s[1]}"/></label>
+<!DOCTYPE html><html><head><title>New group</title></head><body>
+<%@ include file="/WEB-INF/views/header.jsp" %>
+<div class="container">
+  <a href="${pageContext.request.contextPath}/lecturer/home">&larr; Back</a>
+  <h2>New group</h2>
+
+  <c:choose>
+  <c:when test="${empty assignmentId}">
+    <div class="card"><h3>Choose an assignment</h3>
+      <c:forEach var="a" items="${assignments}">
+        <p><b><c:out value="${a[1]}"/></b> <small>(class: <c:out value="${a[3]}"/>)</small><br>
+           <a class="btn" href="${pageContext.request.contextPath}/lecturer/new-group?assignmentId=${a[0]}">Add a group</a></p>
       </c:forEach>
-      <label>Group leader
-        <select name="leader" required>
-          <c:forEach var="s" items="${students}"><option value="${s[0]}"><c:out value="${s[1]}"/></option></c:forEach>
-        </select>
-      </label>
-      <div class="app-form-actions"><button class="btn" type="submit">Create group</button></div>
-    </form>
-  </section>
-</main>
-</body>
-</html>
+      <c:if test="${empty assignments}"><p>Create an assignment first.</p></c:if>
+    </div>
+  </c:when>
+
+  <c:otherwise>
+    <div class="card">
+      <c:if test="${not empty param.error}"><p style="color:#a8261b"><c:out value="${param.error}"/></p></c:if>
+      <form method="post">
+        <input type="hidden" name="assignmentId" value="${assignmentId}">
+        <p><label>Group name<br><input name="name" placeholder="Group 1" style="width:100%"></label></p>
+        <p><b>Students of this class</b> <small>(tick to add, choose one leader)</small></p>
+        <c:forEach var="s" items="${students}">
+          <p><label><input type="checkbox" name="member" value="${s[0]}">
+             <c:out value="${s[1]}"/> <small>(<c:out value="${s[2]}"/>)</small></label>
+             &nbsp; <label><input type="radio" name="leader" value="${s[0]}"> Leader</label></p>
+        </c:forEach>
+        <c:if test="${empty students}"><p>No students are available for this assignment.</p></c:if>
+        <button class="btn" type="submit">Create group</button>
+      </form>
+    </div>
+  </c:otherwise>
+  </c:choose>
+</div></body></html>

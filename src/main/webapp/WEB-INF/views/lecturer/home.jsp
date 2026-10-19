@@ -38,5 +38,6 @@
         </a>
     </section>
 </main>
+ <a class="btn" href="${pageContext.request.contextPath}/lecturer/assignments">Assignments</a>
 </body>
 </html>

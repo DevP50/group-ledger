@@ -1,63 +1,84 @@
+package com.groupledger.servlet;
 
-import com.groupledger.dao.UserDAO;
-import com.groupledger.model.User;
-import com.groupledger.service.PasswordUtil;
-import java.io.IOException;
-import java.sql.SQLException;
+import com.groupledger.dao.AssignmentDAO;
+import com.groupledger.dao.GroupSetupDAO;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
-import jakarta.servlet.http.HttpServlet;
-import jakarta.servlet.http.HttpServletRequest;
-import jakarta.servlet.http.HttpServletResponse;
-import jakarta.servlet.http.HttpSession;
-import com.groupledger.dao.GroupSetupDAO;
+import jakarta.servlet.http.*;
+import java.io.IOException;
+import java.sql.SQLException;
+import java.util.*;
 
-
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.HashSet;
-import java.util.List;
-import java.util.Set;
 @WebServlet("/lecturer/new-group")
 public class NewGroupServlet extends HttpServlet {
     private final GroupSetupDAO dao = new GroupSetupDAO();
 
+    private int lecturerId(HttpServletRequest req) {
+        return (Integer) req.getSession(false).getAttribute("userId");//Get the lecturer's ID from the session
+    }
+
     protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
         try {
-            int lecturerId = (Integer) req.getSession(false).getAttribute("userId");
-            int assignmentId = dao.assignmentFor(lecturerId);
-            req.setAttribute("students", dao.freeStudents(assignmentId));
+            String a = req.getParameter("assignmentId");
+            if (a == null) {
+                // Step 1: choose which assignment the group is for
+                req.setAttribute("assignments", new AssignmentDAO().list(lecturerId(req)));
+            } else {
+                int assignmentId = Integer.parseInt(a);
+                int classId = dao.classOf(assignmentId, lecturerId(req));
+                if (classId < 0) { resp.sendError(403); return; }
+                // Step 2: the class's free students
+                req.setAttribute("assignmentId", assignmentId);
+                req.setAttribute("students", dao.freeStudents(assignmentId, classId));
+            }
             req.getRequestDispatcher("/WEB-INF/views/lecturer/new-group.jsp").forward(req, resp);
-        } catch (SQLException e) { 
-            throw new ServletException("Could not load form", e); 
-        }
+        } catch (NumberFormatException e) {
+            resp.sendError(400);
+        } catch (SQLException e) { throw new ServletException("Could not load form", e); }
     }
 
     protected void doPost(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
         try {
-            int lecturerId = (Integer) req.getSession(false).getAttribute("userId");
-            int assignmentId = dao.assignmentFor(lecturerId);
+            int assignmentId = Integer.parseInt(req.getParameter("assignmentId"));
+            int classId = dao.classOf(assignmentId, lecturerId(req));
+            if (classId < 0) { 
+                resp.sendError(403); 
+                return; 
+            }
+
+            String self = req.getContextPath() + "/lecturer/new-group?assignmentId=" + assignmentId;
             String name = req.getParameter("name") == null ? "" : req.getParameter("name").trim();
             String[] picked = req.getParameterValues("member");
             String leader = req.getParameter("leader");
-            String self = req.getContextPath() + "/lecturer/new-group";
 
             if (name.isEmpty() || picked == null || picked.length < 2 || leader == null) {
-                resp.sendRedirect(self + "?error=Add a name, at least 2 students and a leader."); return;
+                resp.sendRedirect(self + "&error=" + java.net.URLEncoder.encode(
+                        "Add a name, at least 2 students and a leader.", "UTF-8"));
+                return;
             }
-            List<Integer> ids = new ArrayList<>();
             Set<String> free = new HashSet<>();
-            for (String[] s : dao.freeStudents(assignmentId)) free.add(s[0]);
+            for (String[] s : dao.freeStudents(assignmentId, classId)) free.add(s[0]);
+
+            List<Integer> ids = new ArrayList<>();
             for (String p : picked) {
-                if (!free.contains(p)) { 
-                resp.sendRedirect(self + "?error=A student is already in a group."); return; }
+                if (!free.contains(p)) {
+                    resp.sendRedirect(self + "&error=" + java.net.URLEncoder.encode(
+                            "A selected student is not available for this assignment.", "UTF-8"));
+                    return;
+                }
                 ids.add(Integer.parseInt(p));
             }
             if (!Arrays.asList(picked).contains(leader)) {
-                resp.sendRedirect(self + "?error=The leader must be one of the selected students."); return;
+                resp.sendRedirect(self + "&error=" + java.net.URLEncoder.encode(
+                        "The leader must be one of the ticked students.", "UTF-8"));
+                return;
             }
-            dao.createGroup(assignmentId, name, Integer.parseInt(leader), ids);
-            resp.sendRedirect(req.getContextPath() + "/lecturer/home");
-        } catch (NumberFormatException | SQLException e) { throw new ServletException("Could not create group", e); }
+            int groupId = dao.createGroup(assignmentId, name, Integer.parseInt(leader), ids);
+            resp.sendRedirect(req.getContextPath() + "/lecturer/group?id=" + groupId);
+        } catch (NumberFormatException e) {
+            resp.sendError(400);
+        } catch (SQLException e) { 
+            throw new ServletException("Could not create group", e); 
+        }
     }
 }

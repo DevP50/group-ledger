@@ -2,6 +2,7 @@ package com.groupledger.servlet;
 
 import com.groupledger.dao.GroupDAO;
 import com.groupledger.dao.SubmissionDAO;
+import com.groupledger.dao.TaskAssignDAO;
 import com.groupledger.dao.TaskDAO;
 import com.groupledger.model.GroupInfo;
 import java.io.IOException;
@@ -73,6 +74,7 @@ public class GroupServlet extends HttpServlet{
             if("leader".equals(group.getMemberRole())){
                req.setAttribute("pending", new SubmissionDAO().findPendingByGroup(group.getId(), userId));
             }
+        req.setAttribute("assignable", new TaskAssignDAO().assignable(group.getId()));
         req.setAttribute("group", group);
         req.setAttribute("tasks", taskDAO.getTasksByGroupId(group.getId()));
         req.setAttribute("error", error);
