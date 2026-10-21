@@ -15,10 +15,10 @@ public class TaskAssignDAO {
     // Members who can receive tasks (everyone in the group except the leader)
     public List<String[]> assignable(int groupId) throws SQLException {
         String sql = """
-            SELECT u.id, u.name
+            SELECT u.id,CONCAT(u.name, IF(gm.member_role = 'leader', ' (leader)', ''))
             FROM group_members gm
             JOIN users u ON u.id = gm.user_id
-            WHERE gm.group_id = ? AND gm.member_role = 'member'
+            WHERE gm.group_id = ?
             ORDER BY u.name
             """;
         List<String[]> list = new ArrayList<>();
@@ -39,9 +39,9 @@ public class TaskAssignDAO {
             if (count(con, "SELECT COUNT(*) FROM group_members WHERE group_id = ? AND user_id = ? AND member_role = 'leader'",
                       groupId, leaderId) == 0)
                 return "Only the group leader can assign tasks.";
-            if (count(con, "SELECT COUNT(*) FROM group_members WHERE group_id = ? AND user_id = ? AND member_role = 'member'",
+            if (count(con, "SELECT COUNT(*) FROM group_members WHERE group_id = ? AND user_id = ?",
                       groupId, memberId) == 0)
-                return "Tasks can only be assigned to the other members of this group.";
+                return "That person is not in this group.";
             if (count(con, "SELECT COUNT(*) FROM project_groups WHERE id = ? AND status IN ('IN_PROGRESS','REVISION_REQUIRED')",
                       groupId) == 0)
                 return "This group can no longer take new tasks.";

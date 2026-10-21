@@ -2,6 +2,7 @@
 package com.groupledger.servlet;
 
 import com.groupledger.dao.DBUtil;
+import com.groupledger.dao.SubmissionDAO;
 
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
@@ -76,6 +77,7 @@ public class LecturerGroupServlet extends HttpServlet {
                     findTaskSubmissions(groupId));
             req.setAttribute("assignmentSubmissions",
                     findAssignmentSubmissions(groupId));
+            req.setAttribute("leaderPending", new SubmissionDAO().findLeaderPending(groupId));
 
             req.getRequestDispatcher(
                     "/WEB-INF/views/lecturer/group.jsp"

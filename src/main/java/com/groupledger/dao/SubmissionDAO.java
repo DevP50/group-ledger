@@ -106,4 +106,46 @@ public class SubmissionDAO {
         } catch (SQLException e) { con.rollback(); throw e; }
     }
 }
+public boolean canLecturerReview(int subId, int lecturerId) throws SQLException {
+    String sql = """
+        SELECT COUNT(*)
+        FROM task_submissions s
+        JOIN tasks t ON t.id = s.task_id
+        JOIN project_groups g ON g.id = t.group_id
+        JOIN assignments a ON a.id = g.assignment_id
+        JOIN group_members gm ON gm.group_id = t.group_id AND gm.user_id = s.student_id
+        WHERE s.id = ? AND a.lecturer_id = ?
+          AND gm.member_role = 'leader' AND s.review_status = 'PENDING'
+        """;
+    try (Connection con = DBUtil.get(); PreparedStatement ps = con.prepareStatement(sql)) {
+        ps.setInt(1, subId);
+        ps.setInt(2, lecturerId);
+        try (ResultSet rs = ps.executeQuery()) { rs.next(); return rs.getInt(1) > 0; }
+    }
+}
+
+public List<Submission> findLeaderPending(int groupId) throws SQLException {
+    String sql = """
+        SELECT s.id, s.task_id, t.name AS task_name, s.student_id, u.name AS student_name,
+               s.description, s.evidence_link, s.submitted_at
+        FROM task_submissions s
+        JOIN tasks t ON t.id = s.task_id
+        JOIN users u ON u.id = s.student_id
+        JOIN group_members gm ON gm.group_id = t.group_id AND gm.user_id = s.student_id
+        WHERE t.group_id = ? AND gm.member_role = 'leader' AND s.review_status = 'PENDING'
+        ORDER BY s.submitted_at
+        """;
+    List<Submission> list = new ArrayList<>();
+    try (Connection con = DBUtil.get(); PreparedStatement ps = con.prepareStatement(sql)) {
+        ps.setInt(1, groupId);
+        try (ResultSet rs = ps.executeQuery()) {
+            while (rs.next()) {
+                list.add(new Submission(rs.getInt("id"), rs.getInt("task_id"), rs.getString("task_name"),
+                    rs.getInt("student_id"), rs.getString("student_name"), rs.getString("description"),
+                    rs.getString("evidence_link"), rs.getTimestamp("submitted_at")));
+            }
+        }
+    }
+    return list;
+}
 }
