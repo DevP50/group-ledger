@@ -35,6 +35,7 @@
         <span>GroupLedger</span>
     </a>
     <p class="app-header-title">Lecturer workspace</p>
+    <%@ include file="/WEB-INF/views/app-navigation.jspf" %>
     <div class="app-header-actions">
         <a class="btn btn-secondary" href="<%= request.getContextPath() %>/lecturer/home">Back to dashboard</a>
     </div>

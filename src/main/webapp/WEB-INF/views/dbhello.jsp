@@ -13,6 +13,7 @@
       <span class="brand-mark" aria-hidden="true">G</span>
       <span>GroupLedger</span>
     </a>
+    <%@ include file="/WEB-INF/views/app-navigation.jspf" %>
   </header>
   <main class="app-main">
     <p class="eyebrow">SYSTEM CHECK</p>

@@ -1,6 +1,0 @@
-<link rel="stylesheet" href="${pageContext.request.contextPath}/css/style.css">
-<div class="topbar">
-  <b>GroupLedger</b>
-  <span>${sessionScope.userName} (${sessionScope.role})
-    <a href="${pageContext.request.contextPath}/logout">Log out</a></span>
-</div>

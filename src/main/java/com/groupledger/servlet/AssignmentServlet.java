@@ -19,6 +19,7 @@ public class AssignmentServlet extends HttpServlet {
             if (flash != null) { req.setAttribute("flash", flash); s.removeAttribute("flash"); }
             req.setAttribute("classes", dao.classesFor(lecturerId));
             req.setAttribute("assignments", dao.list(lecturerId));
+            req.setAttribute("groupRows", dao.groupsOf(lecturerId));
             req.getRequestDispatcher("/WEB-INF/views/lecturer/assignments.jsp").forward(req, resp);
         } catch (SQLException e) { throw new ServletException("Could not load assignments", e); }
     }

@@ -14,6 +14,7 @@
       <span class="brand-mark" aria-hidden="true">G</span>
       <span>GroupLedger</span>
     </a>
+    <%@ include file="/WEB-INF/views/app-navigation.jspf" %>
     <div class="app-header-actions">
       <a class="btn btn-secondary" href="${pageContext.request.contextPath}/student/home">Back to dashboard</a>
     </div>

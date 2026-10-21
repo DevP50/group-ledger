@@ -73,4 +73,23 @@ public class AssignmentDAO {
         }
         return null;
     }
+    // Each row: assignment id, group id, group name, group status
+public List<String[]> groupsOf(int lecturerId) throws SQLException {
+     String sql = """
+        SELECT g.assignment_id, g.id, g.name, g.status
+        FROM project_groups g
+        JOIN assignments a ON a.id = g.assignment_id
+        WHERE a.lecturer_id = ?
+        ORDER BY g.id
+        """;
+    List<String[]> list = new ArrayList<>();
+    try (Connection con = DBUtil.get(); PreparedStatement ps = con.prepareStatement(sql)) {
+        ps.setInt(1, lecturerId);
+        try (ResultSet rs = ps.executeQuery()) {
+            while (rs.next())
+                list.add(new String[] { rs.getString(1), rs.getString(2), rs.getString(3), rs.getString(4) });
+        }
+    }
+    return list;
+  }
 }

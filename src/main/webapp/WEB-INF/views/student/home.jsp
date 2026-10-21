@@ -16,6 +16,7 @@
         <span>GroupLedger</span>
     </a>
     <p class="app-header-title">Student workspace</p>
+    <%@ include file="/WEB-INF/views/app-navigation.jspf" %>
     <div class="app-header-actions">
         <a class="btn btn-secondary" href="${pageContext.request.contextPath}/logout">Log out</a>
     </div>

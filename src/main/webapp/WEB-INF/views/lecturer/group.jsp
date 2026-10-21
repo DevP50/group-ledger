@@ -1,6 +1,7 @@
 
 <%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@ page import="java.util.List,java.util.Map" %>
+<%@ taglib prefix="c" uri="jakarta.tags.core" %>
 
 <%!
     private String esc(Object value) {
@@ -43,6 +44,7 @@
         <span>GroupLedger</span>
     </a>
     <p class="app-header-title">Lecturer workspace</p>
+    <%@ include file="/WEB-INF/views/app-navigation.jspf" %>
     <div class="app-header-actions">
         <a class="btn btn-secondary" href="<%= request.getContextPath() %>/lecturer/group">Back to groups</a>
         <a class="btn btn-secondary" href="${pageContext.request.contextPath}/logout">Log out</a>
@@ -178,6 +180,43 @@
         </section>
 
         <section class="app-section">
+            <h2>Leader submissions awaiting review</h2>
+            <c:choose>
+                <c:when test="${not empty leaderPending}">
+                    <div class="app-table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Task</th>
+                                    <th>Submitted by</th>
+                                    <th>Submitted at</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <c:forEach var="submission" items="${leaderPending}">
+                                    <tr>
+                                        <td><c:out value="${submission.taskName}"/></td>
+                                        <td><c:out value="${submission.studentName}"/></td>
+                                        <td><c:out value="${submission.submittedAt}"/></td>
+                                        <td>
+                                            <a class="btn" href="${pageContext.request.contextPath}/lecturer/review?id=${submission.id}">
+                                                Review submission
+                                            </a>
+                                        </td>
+                                    </tr>
+                                </c:forEach>
+                            </tbody>
+                        </table>
+                    </div>
+                </c:when>
+                <c:otherwise>
+                    <p class="muted">No leader submissions are awaiting review.</p>
+                </c:otherwise>
+            </c:choose>
+        </section>
+
+        <section class="app-section">
             <h2>Final Assignment Submissions</h2>
             <% if (assignmentSubmissions == null || assignmentSubmissions.isEmpty()) { %>
                 <p class="muted">No final assignment submissions found.</p>
@@ -209,6 +248,36 @@
                     </table>
                 </div>
             <% } %>
+        </section>
+
+        <section class="app-section">
+            <h2>Points and contribution per member</h2>
+            <p class="muted">
+                Contribution is based only on approved task points. Tasks awaiting approval,
+                requiring revision, or still in progress are excluded.
+            </p>
+            <div class="app-table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Member</th>
+                            <th>Assigned pts</th>
+                            <th>Approved pts</th>
+                            <th>Contribution</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <c:forEach var="p" items="${assignedPoints}">
+                            <tr>
+                                <td><c:out value="${p[0]}"/></td>
+                                <td><c:out value="${p[1]}"/></td>
+                                <td><c:out value="${p[2]}"/></td>
+                                <td><c:out value="${p[3]}"/>%</td>
+                            </tr>
+                        </c:forEach>
+                    </tbody>
+                </table>
+            </div>
         </section>
 
     <% } %>

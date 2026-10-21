@@ -56,4 +56,57 @@ public class TaskAssignDAO {
         }
         return null;
     }
+
+    // Each row: member name, assigned points, approved points, contribution percentage.
+    public List<String[]> assignedPoints(int groupId) throws SQLException {
+        String sql = """
+            WITH member_points AS (
+                SELECT gm.user_id, u.name,
+                       COALESCE(SUM(t.points), 0) AS assigned_points,
+                       COALESCE(SUM(CASE
+                           WHEN t.status = 'COMPLETED'
+                                AND EXISTS (
+                                    SELECT 1
+                                    FROM task_submissions ts
+                                    WHERE ts.task_id = t.id
+                                      AND ts.student_id = t.assigned_to
+                                      AND ts.review_status = 'APPROVED'
+                                )
+                           THEN t.points ELSE 0
+                       END), 0) AS approved_points
+                FROM group_members gm
+                JOIN users u ON u.id = gm.user_id
+                LEFT JOIN tasks t
+                    ON t.group_id = gm.group_id AND t.assigned_to = gm.user_id
+                WHERE gm.group_id = ?
+                GROUP BY gm.user_id, u.name
+            )
+            SELECT name, assigned_points, approved_points,
+                   CASE
+                       WHEN SUM(approved_points) OVER () = 0 THEN 0
+                       ELSE ROUND(
+                           approved_points * 100.0 / SUM(approved_points) OVER (),
+                           2
+                       )
+                   END AS contribution_percentage
+            FROM member_points
+            ORDER BY name
+            """;
+        List<String[]> list = new ArrayList<>();
+        try (Connection con = DBUtil.get();
+             PreparedStatement ps = con.prepareStatement(sql)) {
+            ps.setInt(1, groupId);
+            try (ResultSet rs = ps.executeQuery()) {
+                while (rs.next()) {
+                    list.add(new String[] {
+                            rs.getString("name"),
+                            rs.getString("assigned_points"),
+                            rs.getString("approved_points"),
+                            rs.getString("contribution_percentage")
+                    });
+                }
+            }
+        }
+        return list;
+    }
 }

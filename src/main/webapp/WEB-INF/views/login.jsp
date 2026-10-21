@@ -14,9 +14,7 @@
       <span class="brand-mark" aria-hidden="true">G</span>
       <span>GroupLedger</span>
     </a>
-    <div class="app-header-actions">
-      <a class="btn btn-secondary" href="${pageContext.request.contextPath}/">Home</a>
-    </div>
+    <%@ include file="/WEB-INF/views/app-navigation.jspf" %>
   </header>
   <main class="auth-page">
     <section class="auth-card">

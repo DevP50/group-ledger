@@ -25,7 +25,13 @@ public class LecturerReviewServlet extends HttpServlet {
         try {
             int id = subId(req);
             if (id < 0 || !subDAO.canLecturerReview(id, userId(req))) { resp.sendError(403); return; }
-            req.setAttribute("sub", subDAO.findById(id));
+            Submission submission = subDAO.findById(id);
+            if (submission == null) { resp.sendError(HttpServletResponse.SC_NOT_FOUND); return; }
+            var task = taskDAO.findById(submission.getTaskId());
+            if (task == null) { resp.sendError(HttpServletResponse.SC_NOT_FOUND); return; }
+            req.setAttribute("sub", submission);
+            req.setAttribute("groupId", task.getGroupId());
+            req.setAttribute("lecturerReview", true);
             req.getRequestDispatcher("/WEB-INF/views/student/review.jsp").forward(req, resp);
         } catch (SQLException e) { throw new ServletException("Could not load review", e); }
     }

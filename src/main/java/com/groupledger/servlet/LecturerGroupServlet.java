@@ -3,6 +3,7 @@ package com.groupledger.servlet;
 
 import com.groupledger.dao.DBUtil;
 import com.groupledger.dao.SubmissionDAO;
+import com.groupledger.dao.TaskAssignDAO;
 
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
@@ -78,6 +79,7 @@ public class LecturerGroupServlet extends HttpServlet {
             req.setAttribute("assignmentSubmissions",
                     findAssignmentSubmissions(groupId));
             req.setAttribute("leaderPending", new SubmissionDAO().findLeaderPending(groupId));
+            req.setAttribute("assignedPoints", new TaskAssignDAO().assignedPoints(groupId));
 
             req.getRequestDispatcher(
                     "/WEB-INF/views/lecturer/group.jsp"

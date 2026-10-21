@@ -1,0 +1,28 @@
+<nav class="app-header-nav" aria-label="Main navigation">
+  <%
+    if ("lecturer".equals(session.getAttribute("role"))) {
+  %>
+    <a href="${pageContext.request.contextPath}/lecturer/home">Home</a>
+    <a href="${pageContext.request.contextPath}/lecturer/group">Groups</a>
+    <a href="${pageContext.request.contextPath}/lecturer/assignments">Assignments</a>
+    <a href="${pageContext.request.contextPath}/lecturer/new-group">New group</a>
+  <%
+    } else if ("student".equals(session.getAttribute("role"))) {
+  %>
+    <a href="${pageContext.request.contextPath}/student/dashboard">Dashboard</a>
+    <a href="${pageContext.request.contextPath}/student/groups">My groups</a>
+  <%
+    } else if ("admin".equals(session.getAttribute("role"))) {
+  %>
+    <a href="${pageContext.request.contextPath}/admin/home">Home</a>
+    <a href="${pageContext.request.contextPath}/admin/users">Users and institutions</a>
+  <%
+    } else {
+  %>
+    <a href="${pageContext.request.contextPath}/">Home</a>
+    <a href="${pageContext.request.contextPath}/login">Log in</a>
+    <a href="${pageContext.request.contextPath}/register">Register</a>
+  <%
+    }
+  %>
+</nav>
